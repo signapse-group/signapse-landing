@@ -16,6 +16,7 @@ export function LandingNavigationDisclosure({
   ...props
 }: LandingNavigationDisclosureProps) {
   const ref = useRef<HTMLDetailsElement>(null);
+  const openedByHover = useRef(false);
   const dismissTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   function clearDismissTimeout() {
@@ -49,6 +50,7 @@ export function LandingNavigationDisclosure({
 
         if (event.key === 'Escape' && event.currentTarget.open) {
           event.preventDefault();
+          event.stopPropagation();
           event.currentTarget.open = false;
           event.currentTarget.querySelector('summary')?.focus();
         }
@@ -63,6 +65,18 @@ export function LandingNavigationDisclosure({
       onClick={(event) => {
         onClick?.(event);
 
+        if (
+          openedByHover.current &&
+          event.currentTarget.open &&
+          event.detail > 0 &&
+          event.target instanceof Element &&
+          event.target.closest('summary') ===
+            event.currentTarget.firstElementChild
+        ) {
+          // The first click keeps a hover preview open. A second click closes it.
+          event.preventDefault();
+        }
+        openedByHover.current = false;
         if (event.target instanceof Element && event.target.closest('a')) {
           event.currentTarget.open = false;
         }
@@ -70,8 +84,9 @@ export function LandingNavigationDisclosure({
       onPointerEnter={(event) => {
         onPointerEnter?.(event);
 
-        if (openOnHover) {
+        if (openOnHover && event.pointerType === 'mouse') {
           clearDismissTimeout();
+          if (!event.currentTarget.open) openedByHover.current = true;
           event.currentTarget.open = true;
         }
       }}
@@ -80,12 +95,13 @@ export function LandingNavigationDisclosure({
 
         if (
           openOnHover &&
+          event.pointerType === 'mouse' &&
           !event.currentTarget.contains(document.activeElement)
         ) {
           const details = event.currentTarget;
           clearDismissTimeout();
           dismissTimeoutRef.current = setTimeout(() => {
-            details.open = false;
+            if (!details.contains(document.activeElement)) details.open = false;
             dismissTimeoutRef.current = null;
           }, 500);
         }

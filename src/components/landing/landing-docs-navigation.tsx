@@ -8,7 +8,7 @@ import {
   LifeBuoyIcon,
   MessageCircleIcon,
 } from 'lucide-react';
-import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { LandingNavigationDisclosure } from './landing-navigation-disclosure';
 
 import { withLocalePath } from '@/i18n/routing';
 import type { Dictionary } from '@/i18n/messages';
@@ -37,109 +37,36 @@ export function LandingDocsNavigation({
   currentPath?: string;
   compact?: boolean;
 }) {
-  const rootRef = useRef<HTMLDivElement>(null);
-  const triggerRef = useRef<HTMLButtonElement>(null);
-  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const panelId = useId();
-  const [open, setOpen] = useState(false);
   const t = dictionary.landing;
   const copy = t.documentation;
   const documentationHref = withLocalePath('/docs', locale);
 
-  const clearCloseTimeout = useCallback(() => {
-    if (timeoutRef.current !== null) {
-      clearTimeout(timeoutRef.current);
-      timeoutRef.current = null;
-    }
-  }, []);
-
-  useEffect(() => {
-    function closeOnOutsidePointer(event: PointerEvent) {
-      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
-    }
-
-    document.addEventListener('pointerdown', closeOnOutsidePointer);
-    return () => {
-      document.removeEventListener('pointerdown', closeOnOutsidePointer);
-      clearCloseTimeout();
-    };
-  }, [clearCloseTimeout]);
-
   return (
-    <div
-      ref={rootRef}
-      className={`${styles.docsNavigation} ${compact ? styles.compact : ''}`}
+    <LandingNavigationDisclosure
+      openOnHover={!compact}
+      className={compact ? styles.compact : undefined}
       data-docs-navigation
-      onPointerEnter={(event) => {
-        if (event.pointerType !== 'mouse') return;
-        clearCloseTimeout();
-        setOpen(true);
-      }}
-      onPointerLeave={(event) => {
-        if (
-          event.pointerType !== 'mouse' ||
-          rootRef.current?.contains(document.activeElement)
-        ) {
-          return;
-        }
-        clearCloseTimeout();
-        timeoutRef.current = setTimeout(() => {
-          setOpen(false);
-          timeoutRef.current = null;
-        }, 250);
-      }}
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-          setOpen(false);
-        }
-      }}
-      onKeyDown={(event) => {
-        if (event.key === 'Escape' && open) {
-          event.preventDefault();
-          setOpen(false);
-          triggerRef.current?.focus();
-        }
-      }}
     >
-      <a
-        href={documentationHref}
-        className={
-          compact ? landingStyles.headerMenuItem : landingStyles.headerNavItem
-        }
-        aria-current={
-          currentPath === documentationHref ||
-          currentPath?.startsWith(`${documentationHref}/`)
-            ? 'page'
-            : undefined
-        }
+      <summary
+        className={`${compact ? landingStyles.headerMenuItem : landingStyles.headerNavItem} ${styles.docsTrigger}`}
       >
         {t.nav.docs}
-      </a>
-      <button
-        ref={triggerRef}
-        type="button"
-        className={`${styles.docsTrigger} ${compact ? styles.compactTrigger : ''}`}
-        aria-label={open ? copy.menuClose : copy.menuOpen}
-        aria-expanded={open}
-        aria-controls={panelId}
-        onClick={() => {
-          clearCloseTimeout();
-          setOpen((value) => !value);
-        }}
-      >
-        <ChevronDownIcon
-          aria-hidden="true"
-          className={`${styles.chevron} ${open ? styles.chevronOpen : ''}`}
-        />
-      </button>
+        <ChevronDownIcon aria-hidden="true" className={styles.chevron} />
+      </summary>
       <div
-        id={panelId}
         className={styles.docsPanel}
         role="region"
         aria-label={copy.contentsLabel}
-        hidden={!open}
         data-docs-menu-panel
       >
+        <a
+          href={documentationHref}
+          className={styles.docsLink}
+          aria-current={currentPath === documentationHref ? 'page' : undefined}
+        >
+          {copy.pageTitle}
+          <ChevronRightIcon aria-hidden="true" className={styles.linkIcon} />
+        </a>
         {guideGroups.some((group) => group.articles.length > 0) ? (
           <div className={styles.docsGroups}>
             {guideGroups.map((group) => {
@@ -189,6 +116,6 @@ export function LandingDocsNavigation({
           <p className={styles.docsEmpty}>{copy.emptyMessage}</p>
         )}
       </div>
-    </div>
+    </LandingNavigationDisclosure>
   );
 }

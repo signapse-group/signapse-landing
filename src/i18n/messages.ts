@@ -14,8 +14,6 @@ export const vi = {
       openMenu: 'Mở menu landing',
     },
     documentation: {
-      menuOpen: 'Mở menu tài liệu hướng dẫn',
-      menuClose: 'Đóng menu tài liệu hướng dẫn',
       pageTitle: 'Tài liệu hướng dẫn',
       metadata: {
         title: 'Tài liệu hướng dẫn — Signapse',
@@ -591,8 +589,6 @@ export const en: Dictionary = {
       openMenu: 'Open landing menu',
     },
     documentation: {
-      menuOpen: 'Open documentation menu',
-      menuClose: 'Close documentation menu',
       pageTitle: 'Documentation',
       metadata: {
         title: 'Documentation — Signapse',
