@@ -1,26 +1,12 @@
-.docsNavigation {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 0.125rem;
-}
-
 .docsTrigger {
-  display: inline-flex;
-  width: var(--landing-control-height);
-  min-height: var(--landing-control-height);
-  align-items: center;
-  justify-content: center;
-  border: 1px solid transparent;
-  border-radius: var(--landing-control-radius);
-  color: var(--foreground);
+  cursor: pointer;
+  gap: 0.375rem;
 }
 
-.docsTrigger:hover {
-  background: var(--muted);
+.docsTrigger::-webkit-details-marker {
+  display: none;
 }
 
-.docsTrigger:focus-visible,
 .docsLink:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 3px;
@@ -32,7 +18,7 @@
   transition: transform 120ms ease;
 }
 
-.chevronOpen {
+details[open] > .docsTrigger .chevron {
   transform: rotate(180deg);
 }
 
@@ -62,8 +48,9 @@
   content: '';
 }
 
-.docsPanel[hidden] {
-  display: none;
+.docsPanel > .docsLink {
+  width: fit-content;
+  margin-bottom: 0.5rem;
 }
 
 .docsGroups {
@@ -138,19 +125,8 @@
   color: var(--chart-1);
 }
 
-.compact {
-  width: 100%;
-  flex-wrap: wrap;
-  gap: 0.25rem;
-}
-
-.compact > a {
-  flex: 1 1 auto;
-}
-
-.compactTrigger {
-  width: var(--landing-control-height);
-  border-color: color-mix(in oklab, var(--border) 65%, transparent);
+.compact .docsTrigger {
+  justify-content: space-between;
 }
 
 .compact .docsPanel {

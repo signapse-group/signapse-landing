@@ -70,7 +70,6 @@ for (const locale of ['vi', 'en'] as const) {
                 locale === 'vi' ? 'Dành cho ai' : 'Who it’s for',
               ],
               [`/${locale}/blogs`, 'Blog'],
-              [`/${locale}/docs`, 'Docs'],
               [
                 `${landingPath}#access`,
                 locale === 'vi' ? 'Liên hệ' : 'Contact',
@@ -80,7 +79,19 @@ for (const locale of ['vi', 'en'] as const) {
               width >= 1280 ? navigation.first() : navigation.last();
             if (width < 1280)
               await header.locator('[data-mobile-menu] > summary').click();
-            await expect(activeNavigation.getByRole('link')).toHaveCount(6);
+            await expect(activeNavigation.getByRole('link')).toHaveCount(5);
+            const docsToggle = activeNavigation.locator(
+              '[data-docs-navigation] > summary',
+            );
+            await expect(docsToggle).toHaveText('Docs');
+            await docsToggle.press('Enter');
+            await expect(
+              activeNavigation.getByRole('link', {
+                name: locale === 'vi' ? 'Tài liệu hướng dẫn' : 'Documentation',
+                exact: true,
+              }),
+            ).toHaveAttribute('href', `/${locale}/docs`);
+            await docsToggle.press('Enter');
             for (const [href, label] of expectedLinks) {
               await expect(
                 activeNavigation.getByRole('link', {

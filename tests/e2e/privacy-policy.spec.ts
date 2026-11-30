@@ -265,7 +265,7 @@ for (const locale of ['vi', 'en'] as const) {
           await localeTrigger.press('Enter');
         } else {
           const mobileMenu = header.locator('[data-mobile-menu]');
-          await mobileMenu.locator('summary').press('Enter');
+          await mobileMenu.locator(':scope > summary').press('Enter');
         }
         const localeLink = localeContainer.locator(
           `[data-locale-link="${targetLocale}"]`,
