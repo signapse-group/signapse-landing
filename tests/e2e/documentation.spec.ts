@@ -140,15 +140,17 @@ for (const locale of ['vi', 'en'] as const) {
     const navigation = header.getByRole('navigation', {
       name: copy.navigation,
     });
-    const docsLink = navigation.getByRole('link', {
-      name: 'Docs',
-      exact: true,
-    });
-    const docsRoot = header.locator('[data-docs-navigation]').first();
-    const toggle = docsRoot.getByRole('button');
+    const docsRoot = navigation.locator('[data-docs-navigation]');
+    const toggle = docsRoot.locator('summary').filter({ hasText: /^Docs$/ });
     const panel = docsRoot.locator('[data-docs-menu-panel]');
-
-    await docsRoot.hover();
+    await expect(docsRoot.getByRole('link')).toHaveCount(0);
+    await toggle.hover();
+    await expect(panel).toBeVisible();
+    await toggle.click();
+    await expect(panel).toBeVisible();
+    await toggle.click();
+    await expect(panel).toBeHidden();
+    await toggle.click();
     await expect(panel).toBeVisible();
     const articleLinks = panel.locator('a[href*="/docs/ug"]');
     await expect(articleLinks).toHaveCount(articleIds.length);
@@ -156,7 +158,6 @@ for (const locale of ['vi', 'en'] as const) {
       items.map((link) => link.getAttribute('href')).sort(),
     );
     expect(actual).toEqual(articleIds.map((id) => `/${locale}/docs/${id}`));
-    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
     const accessibility = await new AxeBuilder({ page })
       .include('[data-docs-navigation]')
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
@@ -166,10 +167,12 @@ for (const locale of ['vi', 'en'] as const) {
       path: testInfo.outputPath(`docs-menu-${locale}.png`),
       fullPage: true,
     });
-    await navigation.getByRole('link', { name: 'Blog', exact: true }).hover();
+    const blog = navigation.getByRole('link', { name: 'Blog', exact: true });
+    await blog.focus();
+    await blog.hover();
     await expect(panel).toBeHidden();
 
-    await docsLink.focus();
+    await blog.focus();
     await page.keyboard.press('Tab');
     await expect(toggle).toBeFocused();
     await page.keyboard.press('Enter');
@@ -178,7 +181,14 @@ for (const locale of ['vi', 'en'] as const) {
     await expect(panel).toBeHidden();
     await expect(toggle).toBeFocused();
 
-    await docsLink.click();
+    await toggle.press('Space');
+    const indexLink = panel.getByRole('link', {
+      name: copy.title,
+      exact: true,
+    });
+    await page.keyboard.press('Tab');
+    await expect(indexLink).toBeFocused();
+    await indexLink.press('Enter');
     await expect(page).toHaveURL(`/${locale}/docs`);
     await expect(
       page.getByRole('heading', { level: 1, name: copy.title }),
@@ -199,15 +209,17 @@ test.describe('Documentation disclosure on touch devices', () => {
     }) => {
       await page.goto(`/${locale}`);
       const mobileMenu = page.locator('[data-mobile-menu]');
-      await mobileMenu.locator('summary').click();
+      await mobileMenu.locator(':scope > summary').click();
       const docs = mobileMenu.locator('[data-docs-navigation]');
-      const toggle = docs.getByRole('button');
+      const toggle = docs.locator('summary').filter({ hasText: /^Docs$/ });
 
       await toggle.tap();
       await expect(docs.locator('[data-docs-menu-panel]')).toBeVisible();
       await expect(
         docs.locator('[data-docs-menu-panel] a[href*="/docs/ug"]'),
       ).toHaveCount(articleIds.length);
+      await toggle.tap();
+      await expect(docs.locator('[data-docs-menu-panel]')).toBeHidden();
     });
   }
 });

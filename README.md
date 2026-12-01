@@ -54,7 +54,7 @@ Copy `.env.example` sang ignored `.env`, đặt giá trị rồi **build lại**
 
 Mọi trang public kế thừa token landing từ `BaseLayout`; `.landingRoot` trong `landing-page.module.css` là nguồn duy nhất của `--landing-*`, không chép lại trong CSS từng trang. Header/Footer dùng chung trên landing, Privacy Policy và Blog, kể cả trạng thái lỗi.
 
-Header có năm mục điều hướng gồm Tính năng, Xem demo, Dành cho ai, Blog và Liên hệ. Menu phẳng trên mobile giữ cùng thứ tự. Nút “Truy cập bảng điều khiển / Access dashboard” nằm cạnh nút menu trên mobile và mở dashboard cùng locale trong tab hiện tại. Root `/` dùng VI. Ứng dụng sản phẩm xử lý đăng nhập cho người dùng đã có tài khoản. Locale switch giữ query và các hash trong `SUPPORTED_LANDING_HASHES`.
+Header có sáu mục điều hướng gồm Tính năng, Xem demo, Dành cho ai, Blog, Docs và Liên hệ. Nút Docs mở menu chứa liên kết tới mục lục và các bài hướng dẫn. Menu phẳng trên mobile giữ cùng thứ tự. Nút “Truy cập bảng điều khiển / Access dashboard” nằm cạnh nút menu trên mobile và mở dashboard cùng locale trong tab hiện tại. Root `/` dùng VI. Ứng dụng sản phẩm xử lý đăng nhập cho người dùng đã có tài khoản. Locale switch giữ query và các hash trong `SUPPORTED_LANDING_HASHES`.
 
 Mục Liên hệ dẫn tới `#access` trên landing và `/{locale}#access` từ các trang public khác. Hero “Liên hệ” dẫn tới `#access` và form gửi JSON tới `{PUBLIC_CONTACT_API_ORIGIN}/contact-requests`. Phần liên hệ dùng “Start Your Journey / Contact Us” ở EN và “Bắt đầu hành trình của bạn / Liên hệ với chúng tôi” ở VI. Form giữ labels và validation, không có tiêu đề/dòng hướng dẫn đầu card hoặc viền ngoài. Phần liên hệ và Footer có số `0933.80.99.36` với link `tel:+84933809936` và email `mailto:access@signapse.cloud`.
 
