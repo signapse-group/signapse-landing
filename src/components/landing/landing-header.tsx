@@ -30,10 +30,8 @@ export function LandingHeader({
   guideGroups?: UserGuideMenuGroup[];
 }) {
   const t = dictionary.landing;
-  const dashboardHref = new URL(
-    withLocalePath('/', locale),
-    PUBLIC_APP_ORIGIN,
-  ).href;
+  const dashboardHref = new URL(withLocalePath('/', locale), PUBLIC_APP_ORIGIN)
+    .href;
   const sectionHref = (id: string) =>
     isLandingPage ? `#${id}` : `${withLocalePath('/', locale)}#${id}`;
   const linksBeforeDocs = [
