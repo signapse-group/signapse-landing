@@ -31,7 +31,7 @@ export function LandingHeader({
 }) {
   const t = dictionary.landing;
   const dashboardHref = new URL(
-    withLocalePath('/dashboard', locale),
+    withLocalePath('/', locale),
     PUBLIC_APP_ORIGIN,
   ).href;
   const sectionHref = (id: string) =>
