@@ -3,7 +3,7 @@ import { expect, test } from './fixtures';
 const appOrigin = process.env.PUBLIC_APP_ORIGIN ?? 'http://localhost:3000';
 
 for (const locale of ['vi', 'en'] as const) {
-  const dashboardHref = new URL(`/${locale}/dashboard`, appOrigin).href;
+  const dashboardHref = new URL(`/${locale}`, appOrigin).href;
   const dashboardLabel =
     locale === 'vi' ? 'Truy cập bảng điều khiển' : 'Access dashboard';
   for (const javaScriptEnabled of [true, false]) {
@@ -47,7 +47,9 @@ for (const locale of ['vi', 'en'] as const) {
             await expect(dashboard).toBeInViewport({ ratio: 1 });
             await expect(dashboard).toHaveAttribute('href', dashboardHref);
             await expect(dashboard).toHaveCSS('height', '44px');
-            await expect(page.locator('a[href$="/dashboard"]')).toHaveCount(1);
+            await expect(
+              page.locator(`a[href="${dashboardHref}"]`),
+            ).toHaveCount(1);
             const landingPath =
               route.path === '/' || route.path === `/${locale}`
                 ? ''
