@@ -6,6 +6,10 @@ for (const locale of ['vi', 'en'] as const) {
   const dashboardHref = new URL(`/${locale}`, appOrigin).href;
   const dashboardLabel =
     locale === 'vi' ? 'Truy cập bảng điều khiển' : 'Access dashboard';
+  const warningCopy =
+    locale === 'vi'
+      ? 'Gợi ý giao dịch được tổng hợp từ bối cảnh thị trường hiện có và có thể thiếu, trễ hoặc sai. Không có kết quả nào được đảm bảo. Bạn tự chịu trách nhiệm cho quyết định của mình và Signapse không thực hiện lệnh thay bạn.'
+      : 'Trading guidance is generated from available market context and may be incomplete, stale, or wrong. Outcomes are not guaranteed. You are responsible for your decisions, and Signapse does not execute trades for you.';
   for (const javaScriptEnabled of [true, false]) {
     test(`${locale} shared public shell ${javaScriptEnabled ? 'with JavaScript' : 'without JavaScript'} uses landing controls and links to the dashboard`, async ({
       browser,
@@ -152,6 +156,41 @@ for (const locale of ['vi', 'en'] as const) {
               page.locator('footer a[href="tel:+84933809936"]'),
             ).toHaveText('0933.80.99.36');
             const footer = page.locator('[data-landing-part="footer"]');
+            if (
+              route.path === `/${locale}` ||
+              (locale === 'vi' && route.path === '/')
+            ) {
+              const warning = footer.getByText(warningCopy, { exact: true });
+              await expect(warning).toBeVisible();
+              expect(await response?.text()).toContain(warningCopy);
+              const dimensions = await warning.evaluate((element) => {
+                const bounds = element.getBoundingClientRect();
+                return {
+                  clientHeight: element.clientHeight,
+                  clientWidth: element.clientWidth,
+                  right: bounds.right,
+                  scrollHeight: element.scrollHeight,
+                  scrollWidth: element.scrollWidth,
+                };
+              });
+              expect(dimensions.scrollWidth).toBeLessThanOrEqual(
+                dimensions.clientWidth,
+              );
+              expect(dimensions.scrollHeight).toBeLessThanOrEqual(
+                dimensions.clientHeight,
+              );
+              expect(dimensions.right).toBeLessThanOrEqual(width);
+              await warning.scrollIntoViewIfNeeded();
+              await expect(warning).toBeInViewport();
+              const signupName =
+                /^(?:Sign up|Create account|Create an account|Đăng ký|Tạo tài khoản)$/i;
+              await expect(
+                page.getByRole('link', { name: signupName }),
+              ).toHaveCount(0);
+              await expect(
+                page.getByRole('button', { name: signupName }),
+              ).toHaveCount(0);
+            }
             const exploreNavigation = footer.getByRole('navigation').first();
             await expect(exploreNavigation.getByRole('link')).toHaveCount(5);
             for (const [href, label] of expectedLinks.slice(0, 4)) {
