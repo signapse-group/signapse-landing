@@ -41,6 +41,7 @@ Ngày **2026-10-08**, theo yêu cầu người dùng, foundation token landing �
 | Models            | `pnpm test:models`: 14 tests, 4 suites cho timeline/stream/tick/cursor và Telegram VI/EN                          |
 | Browser           | `pnpm test:browser`: browser coverage Chromium trên Cloudflare Worker production preview; [kết quả](browser-results.json) |
 | Blog SIGN-136     | [Handoff/evidence local](public-blog/sign-136/README.md): SSR/API fixture coverage, design captures và giới hạn xác nhận |
+| Warning SIGN-411  | [Bằng chứng](sign-411/README.md): copy VI/EN, initial HTML, no-JS, reflow và ảnh Footer desktop/mobile |
 | Ảnh               | [capture report](preview/results.json), [capture script](capture-preview.mjs); [contact VI](preview/contact-form-vi-desktop.png) và [contact EN](preview/contact-form-en-desktop.png) được chụp từ built output ở 1440 px |
 | Boundary 1024     | [Report](preview/boundary-1024.json), hai locale, bốn sticky stages                                               |
 | Theme             | [OS/class dark isolation](preview/theme-isolation.json)                                                           |
@@ -88,7 +89,7 @@ Hosted release ngày 2026-10-07 dùng commit `2ea7124`, giữ app origin dev và
 | Mobile navigation   | Native details Enter/touch, menu phẳng, chọn anchor/close và viewport containment                                    |
 | Locale/URL          | VI↔EN, encoded query, lang/hreflang, supported hashes; hash ngoài contract bị bỏ; không locale cookie                |
 | Capability          | Năm popover, Enter/Space/Escape/focus restore, touch toggle, deep links/repeated anchors, noJS native details        |
-| Public shell/contact | Header controls cùng token/geometry trên landing, Blog list/detail/error và Privacy Policy. VI/EN trên desktop/mobile có/không JS, link dashboard đúng locale/origin, Hero `#access`, mailto và phone link ở contact/footer. |
+| Public shell/contact | Header controls cùng token/geometry trên landing, Blog list/detail/error và Privacy Policy. VI/EN trên desktop/mobile có/không JS, warning đầy đủ trong initial homepage HTML không bị cắt, link dashboard đúng locale/origin, Hero `#access`, mailto và phone link ở contact/footer; không có signup CTA. |
 | Form liên hệ        | VI/EN labels/placeholders đúng locale và giá trị ban đầu rỗng; validation, JSON body/locale, 201 rỗng, 400/413/415/429/500, network/body failure, duplicate submit, no-JS và responsive; API mock nằm ở consumer boundary |
 | Showcase            | Scroll hai hướng, ArrowUp/Down/Home/End, buttons/focus, progress theo playback                                       |
 | Graph               | Ingestion/relationship phases, final inspector, animated incoming/restart và model order                             |

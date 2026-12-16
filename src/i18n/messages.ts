@@ -556,7 +556,8 @@ export const vi = {
       contactHeading: 'Liên hệ',
       sendMessage: 'Gửi lời nhắn',
       copyright: '© 2026 Signapse. All rights reserved.',
-      disclaimer: 'Phân tích và tự động hóa không phải là cam kết lợi nhuận.',
+      disclaimer:
+        'Gợi ý giao dịch được tổng hợp từ bối cảnh thị trường hiện có và có thể thiếu, trễ hoặc sai. Không có kết quả nào được đảm bảo. Bạn tự chịu trách nhiệm cho quyết định của mình và Signapse không thực hiện lệnh thay bạn.',
       requestAccessEmail: 'access@signapse.cloud',
       brandLabel: 'Signapse — Trang chủ',
     },
@@ -1135,7 +1136,8 @@ export const en: Dictionary = {
       contactHeading: 'Contact',
       sendMessage: 'Send a message',
       copyright: '© 2026 Signapse. All rights reserved.',
-      disclaimer: 'Analysis and automation are not a promise of profit.',
+      disclaimer:
+        'Trading guidance is generated from available market context and may be incomplete, stale, or wrong. Outcomes are not guaranteed. You are responsible for your decisions, and Signapse does not execute trades for you.',
       requestAccessEmail: 'access@signapse.cloud',
       brandLabel: 'Signapse — Home',
     },
