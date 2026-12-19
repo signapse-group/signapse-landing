@@ -234,7 +234,7 @@
 .article a {
   color: var(--landing-mint-strong);
   overflow-wrap: anywhere;
-  text-decoration: none;
+  text-decoration: underline;
 }
 
 .article a:hover {

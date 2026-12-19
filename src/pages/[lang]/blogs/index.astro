@@ -35,7 +35,7 @@ let loadError = false;
 
 Astro.response.headers.set(
   'Cache-Control',
-  'private, no-store, no-cache, max-age=0, must-revalidate',
+  'private, no-transform, no-store, no-cache, max-age=0, must-revalidate',
 );
 Astro.response.headers.set('Surrogate-Control', 'no-store');
 
@@ -60,7 +60,7 @@ if (
   const response = Astro.redirect(pageHref(page.totalPages - 1));
   response.headers.set(
     'Cache-Control',
-    'private, no-store, no-cache, max-age=0, must-revalidate',
+    'private, no-transform, no-store, no-cache, max-age=0, must-revalidate',
   );
   response.headers.set('Surrogate-Control', 'no-store');
   return response;

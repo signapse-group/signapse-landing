@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import styles from './consent.module.css';
+import { syncMeasurement } from '@/lib/dev-measurement';
 import { observe, persist, type Choice } from '@/lib/consent';
 export function CookieSettings({
   locale,
@@ -11,6 +12,7 @@ export function CookieSettings({
     | 'title'
     | 'body'
     | 'link'
+    | 'record'
     | 'essential'
     | 'prefs'
     | 'analytics'
@@ -52,7 +54,10 @@ export function CookieSettings({
       trigger.hidden = false;
       trigger.addEventListener('click', show);
     }
-    const stop = observe(receive);
+    const stop = observe((c) => {
+      syncMeasurement(c);
+      receive(c);
+    });
     return () => {
       stop();
       trigger?.removeEventListener('click', show);
@@ -112,6 +117,7 @@ export function CookieSettings({
           </button>
         </header>
         {info}
+        <p className="break-words">{t.record}</p>
         <form
           key={choice?.time ?? 0}
           onSubmit={(e) => {

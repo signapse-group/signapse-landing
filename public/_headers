@@ -1,2 +1,26 @@
 /build-revision.json
   Cache-Control: no-store
+
+/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/vi
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/en
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/vi/docs
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/en/docs
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/vi/docs/*
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/en/docs/*
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/consent-bridge
+  Cache-Control: public, max-age=0, must-revalidate, no-transform

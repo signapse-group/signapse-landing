@@ -5,6 +5,7 @@ export type Release = {
   effective: string;
   summary: Pair;
   body: Pair;
+  sections?: { label: Pair; effective: string }[];
 };
 export function selectRelease(
   releases: Release[],
@@ -15,6 +16,14 @@ export function selectRelease(
   const available = releases
     .filter(
       (r) =>
+        r.summary.vi?.trim() &&
+        r.summary.en?.trim() &&
+        r.sections?.every(
+          (section) =>
+            section.label.vi?.trim() &&
+            section.label.en?.trim() &&
+            Date.parse(section.effective) <= Date.parse(r.effective),
+        ) !== false &&
         r.body.vi?.trim() &&
         r.body.en?.trim() &&
         Number.isFinite(Date.parse(r.effective)),
