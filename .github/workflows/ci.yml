@@ -20,6 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
+      PUBLIC_DEV_CF_SITE: ${{ github.ref == 'refs/heads/dev' && vars.DEV_CF_WEB_ANALYTICS_SITE || '' }}
       SIGNAPSE_BUILD_REVISION: ${{ github.sha }}
       LANDING_ENVIRONMENT: ${{ (github.ref == 'refs/heads/dev' || github.base_ref == 'dev') && 'dev' || '' }}
       DEPLOY_TO_CLOUDFLARE: ${{ (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev') && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}

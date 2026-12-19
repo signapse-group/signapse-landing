@@ -14,7 +14,7 @@ const locale = Astro.params.lang as Locale;
 const policy = Astro.params.policy as Policy;
 if (!SUPPORTED_LOCALES.includes(locale) || !policies.includes(policy))
   return new Response('Not found', { status: 404 });
-Astro.response.headers.set('Cache-Control', 'no-store');
+Astro.response.headers.set('Cache-Control', 'no-store, no-transform');
 const files = import.meta.glob<string>('../../legal/*/*/*.md', {
   eager: true,
   query: '?raw',
@@ -139,6 +139,13 @@ const fullTitle = title + ' — Signapse';
               ))}
             </nav>
             {selected !== current && <p>{selected.summary[locale]}</p>}
+            {selected.sections?.map((part) => (
+              <p>
+                {part.label[locale]} ·{' '}
+                {vi ? 'Có hiệu lực từ' : 'Effective from'}{' '}
+                {date(part.effective)}
+              </p>
+            ))}
           </div>
         </div>
       </header>
