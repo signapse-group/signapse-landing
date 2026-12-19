@@ -32,7 +32,7 @@
 
 .homeLink:focus-visible,
 .contents a:focus-visible,
-.contactDetails a:focus-visible {
+.article a:focus-visible {
   border-radius: 0.125rem;
   outline: 2px solid var(--landing-mint-strong);
   outline-offset: 3px;
@@ -153,25 +153,91 @@
   font-weight: 650;
 }
 
-.section li > strong {
-  display: block;
+.article,
+.introduction {
+  overflow-wrap: anywhere;
 }
-
-.contactDetails {
+.section table {
+  width: 100%;
+  table-layout: fixed;
+  margin-block: 1.5rem;
+  font-size: 0.92rem;
+}
+.section td,
+.section th {
+  padding: 0.65rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--landing-light-muted-surface);
+}
+.section th {
+  background: var(--landing-light-muted-surface);
+}
+.section ul,
+.introduction ul {
+  list-style: disc;
+  padding-left: 1.2rem;
+  margin-top: 1rem;
+}
+.article a,
+.introduction a,
+.versions a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.introduction a,
+.versions strong,
+.versions a[aria-current] {
+  color: var(--landing-mint);
+}
+.versions {
+  margin-top: 2rem;
+  line-height: 1.8;
+  font-size: 0.94rem;
+}
+.versions nav {
   display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  margin: 0;
-  font-style: normal;
+  flex-wrap: wrap;
+  column-gap: 1.5rem;
+}
+.versions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+@media (min-width: 64.01rem) {
+  .contents {
+    max-height: calc(100dvh - 8rem);
+    overflow: auto;
+    padding: 6px;
+  }
+}
+@media (max-width: 36rem) {
+  .section table,
+  .section tbody,
+  .section thead,
+  .section tr,
+  .section th,
+  .section td {
+    display: block;
+  }
+  .section tr {
+    margin-bottom: 1rem;
+    border: 1px solid var(--landing-light-muted-surface);
+  }
+  .section td:first-child {
+    font-weight: 600;
+    background: var(--landing-light-muted-surface);
+  }
 }
 
-.contactDetails a {
+.article a {
   color: var(--landing-mint-strong);
   overflow-wrap: anywhere;
   text-decoration: none;
 }
 
-.contactDetails a:hover {
+.article a:hover {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }

@@ -8,8 +8,8 @@ for (const locale of ['vi', 'en'] as const) {
     locale === 'vi' ? 'Truy cập bảng điều khiển' : 'Access dashboard';
   const warningCopy =
     locale === 'vi'
-      ? 'Gợi ý giao dịch được tổng hợp từ bối cảnh thị trường hiện có và có thể thiếu, trễ hoặc sai. Không có kết quả nào được đảm bảo. Bạn tự chịu trách nhiệm cho quyết định của mình và Signapse không thực hiện lệnh thay bạn.'
-      : 'Trading guidance is generated from available market context and may be incomplete, stale, or wrong. Outcomes are not guaranteed. You are responsible for your decisions, and Signapse does not execute trades for you.';
+      ? 'Phân tích của AI có thể sai và không bảo đảm lợi nhuận.'
+      : 'AI analysis can be wrong and does not guarantee returns.';
   for (const javaScriptEnabled of [true, false]) {
     test(`${locale} shared public shell ${javaScriptEnabled ? 'with JavaScript' : 'without JavaScript'} uses landing controls and links to the dashboard`, async ({
       browser,

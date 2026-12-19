@@ -5,6 +5,15 @@ import tailwindcss from '@tailwindcss/vite';
 
 import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from './src/i18n/config.ts';
 
+if (
+  process.env.GITHUB_REF === 'refs/heads/main' ||
+  process.env.SIGNAPSE_PUBLIC_ORIGIN === 'https://signapse.cloud'
+) {
+  throw new Error(
+    'Legal previews are restricted to DEV. Publication requires approval.',
+  );
+}
+
 export default defineConfig({
   output: 'static',
   adapter: cloudflare({ imageService: 'passthrough' }),
