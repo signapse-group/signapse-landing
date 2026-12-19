@@ -1,0 +1,188 @@
+---
+import BlogShell from '@/components/landing/BlogShell.astro';
+import styles from '@/components/landing/privacy-policy.module.css';
+import { SUPPORTED_LOCALES, type Locale } from '@/i18n/config';
+import { withLocalePath } from '@/i18n/routing';
+import { messages } from '@/i18n/messages';
+import { policies, titles, type Policy } from '@/i18n/policies';
+import { selectRelease } from '@/lib/policy-versions';
+import { marked } from 'marked';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+export const prerender = false;
+const locale = Astro.params.lang as Locale;
+const policy = Astro.params.policy as Policy;
+if (!SUPPORTED_LOCALES.includes(locale) || !policies.includes(policy))
+  return new Response('Not found', { status: 404 });
+Astro.response.headers.set('Cache-Control', 'no-store');
+const files = import.meta.glob<string>('../../legal/*/*/*.md', {
+  eager: true,
+  query: '?raw',
+  import: 'default',
+});
+const pair = (version: string) => ({
+  vi: files['../../legal/' + version + '/vi/' + policy + '.md'],
+  en: files['../../legal/' + version + '/en/' + policy + '.md'],
+});
+const updated = '2026-12-20';
+const { current, selected, history, upcoming, archived } = selectRelease(
+  [
+    {
+      id: 'preview-1',
+      updated,
+      effective: '2026-12-20T00:00:00+07:00',
+      summary: { vi: 'Bản xem trước song ngữ.', en: 'Bilingual preview.' },
+      body: pair('v04'),
+    },
+    {
+      id: 'preview-2',
+      updated,
+      effective: '2027-04-01T00:00:00+07:00',
+      summary: {
+        vi: 'Thử chuyển phiên bản, giữ nguyên nội dung.',
+        en: 'Version switch test with unchanged text.',
+      },
+      body: pair('v04'),
+    },
+  ],
+  Astro.url.searchParams.get('version'),
+);
+if (!selected) return new Response('Unavailable', { status: 503 });
+if (archived)
+  return Astro.redirect(Astro.url.pathname + '#history-' + archived.id, 302);
+const vi = locale === 'vi';
+const dictionary = messages[locale];
+const copy = dictionary.landing.privacyPolicy;
+const title = titles[policy][locale];
+const canonicalPaths = { vi: '/vi/' + policy, en: '/en/' + policy };
+const [lead, ...blocks] = selected.body[locale]
+  .replaceAll('https://signapse.cloud/', '/')
+  .replaceAll('\r', '')
+  .split(/^## /m);
+const intro = lead.slice(lead.indexOf('\n')).trim();
+const description = intro
+  .split('\n')[0]
+  .replaceAll('**', '')
+  .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+const privacyIds = [
+  'data-we-process',
+  'why-we-use-data',
+  'ai-and-external-services',
+  'data-retention',
+  'your-rights-and-requests',
+  'privacy-contact',
+  'policy-updates',
+];
+const sections = blocks.map((text, i) => ({
+  id: policy === 'privacy-policy' ? privacyIds[i] : 'section-' + (i + 1),
+  label: text.split('\n')[0],
+  html: marked.parse(text.slice(text.indexOf('\n')), { async: false }),
+}));
+const date = (iso: string) => iso.slice(0, 16).replace('T', ' ') + ' UTC+7';
+const fullTitle = title + ' — Signapse';
+---
+
+<BaseLayout
+  locale={locale}
+  title={fullTitle}
+  description={description}
+  socialImageAlt={fullTitle}
+  canonicalPaths={canonicalPaths}
+  forceNoindex
+>
+  <BlogShell
+    dictionary={dictionary}
+    locale={locale}
+    headerSurface="dark"
+    solidHeader
+    currentPath={Astro.url.pathname}
+    currentQuery={Astro.url.search.slice(1)}
+  >
+    <main id="main-content" tabindex="-1" class={styles.main}>
+      <header class={styles.hero} data-landing-surface="dark">
+        <div class={styles.heroInner}>
+          <a class={styles.homeLink} href={withLocalePath('/', locale)}>
+            {copy.homeLink}
+          </a>
+          <h1 class={styles.title}>{title}</h1>
+          <div
+            class={styles.introduction}
+            set:html={marked.parse(intro, { async: false })}
+          />
+          <div class={styles.versions}>
+            <strong>
+              {vi
+                ? 'Bản xem trước DEV · Ngày mô phỏng, chưa có hiệu lực pháp lý'
+                : 'DEV preview · Simulated dates, no legal effect'}
+            </strong>
+            <p>
+              {vi ? 'Phiên bản' : 'Version'} {selected.id} ·{' '}
+              {vi ? 'Cập nhật' : 'Last updated'} {selected.updated} ·{' '}
+              {vi ? 'Có hiệu lực từ' : 'Effective from'}{' '}
+              {date(selected.effective)}
+            </p>
+            <nav aria-label={vi ? 'Phiên bản' : 'Versions'}>
+              {[current, ...upcoming].map((r) => (
+                <a
+                  href={r === current ? Astro.url.pathname : '?version=' + r.id}
+                  aria-current={selected === r ? 'page' : undefined}
+                >
+                  {r === current
+                    ? vi
+                      ? 'Đang áp dụng'
+                      : 'Current'
+                    : vi
+                      ? 'Sắp có hiệu lực'
+                      : 'Upcoming'}{' '}
+                  · {r.id}
+                </a>
+              ))}
+            </nav>
+            {selected !== current && <p>{selected.summary[locale]}</p>}
+          </div>
+        </div>
+      </header>
+      <div
+        class={styles.content}
+        data-landing-surface="light"
+        data-privacy-content
+      >
+        <nav
+          class={styles.contents}
+          aria-label={copy.contentsHeading}
+          data-privacy-contents
+        >
+          <h2>{copy.contentsHeading}</h2>
+          <ul>
+            {sections.map((s) => (
+              <li>
+                <a href={'#' + s.id}>{s.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <article class={styles.article} data-privacy-article>
+          {sections.map((s) => (
+            <section
+              id={s.id}
+              aria-labelledby={s.id + '-heading'}
+              class={styles.section}
+              data-privacy-section
+            >
+              <h2 id={s.id + '-heading'}>{s.label}</h2>
+              <div set:html={s.html} />
+            </section>
+          ))}
+          <section class={styles.section}>
+            <h2>{vi ? 'Lịch sử thay đổi' : 'Change history'}</h2>
+            {history.map((r) => (
+              <p class={styles.section} id={'history-' + r.id}>
+                {date(r.effective)} · {r.id} · {r.summary[locale]}
+              </p>
+            ))}
+          </section>
+        </article>
+      </div>
+    </main>
+  </BlogShell>
+</BaseLayout>

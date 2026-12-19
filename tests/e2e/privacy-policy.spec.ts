@@ -13,29 +13,29 @@ const sectionIds = [
 ];
 const headings = {
   vi: [
-    'Dữ liệu liên quan đến việc sử dụng Signapse',
-    'Mục đích sử dụng',
-    'AI và các dịch vụ bên ngoài',
-    'Thời gian lưu dữ liệu',
-    'Quyền và yêu cầu của bạn',
-    'Liên hệ về quyền riêng tư',
-    'Cập nhật chính sách',
+    '1. Dữ liệu nào được dùng và vì sao?',
+    '2. Email tiếp thị và thông báo dịch vụ',
+    '3. Ai có thể nhận dữ liệu?',
+    '4. Thời gian lưu và đóng tài khoản',
+    '5. Quyền của bạn và yêu cầu xóa riêng',
+    '6. Liên hệ và người dưới 18 tuổi',
+    '7. Khi chính sách thay đổi',
   ],
   en: [
-    'Data related to your use of Signapse',
-    'Why we use data',
-    'AI and external services',
-    'How long data is kept',
-    'Your rights and requests',
-    'Privacy contact',
-    'Policy updates',
+    '1. What data do we use and why?',
+    '2. Marketing emails and service notices',
+    '3. Who may receive data?',
+    '4. Retention and account closure',
+    '5. Your rights and separate deletion requests',
+    '6. Contact and people under 18',
+    '7. Changes to this policy',
   ],
 };
 const metadata = {
   vi: {
     title: 'Chính sách quyền riêng tư — Signapse',
     description:
-      'Tìm hiểu cách Signapse xử lý dữ liệu khi bạn truy cập website hoặc sử dụng ứng dụng, cùng quyền riêng tư và thông tin liên hệ.',
+      'CÔNG TY TNHH TIF quyết định mục đích và cách xử lý dữ liệu khi bạn truy cập website, liên hệ hoặc sử dụng ứng dụng Signapse. Xem Thông tin pháp lý để biết địa chỉ của chúng tôi.',
     homeLink: 'Về trang chủ Signapse',
     contentsHeading: 'Trên trang này',
     footerLabel: 'Chính sách quyền riêng tư',
@@ -43,7 +43,7 @@ const metadata = {
   en: {
     title: 'Privacy Policy — Signapse',
     description:
-      'Learn how Signapse processes data when you visit our website or use the application, including privacy rights and contact information.',
+      'CÔNG TY TNHH TIF determines why and how personal data is processed when you visit the website, contact us or use the Signapse app. Our Legal Notice gives our address.',
     homeLink: 'Back to Signapse',
     contentsHeading: 'On this page',
     footerLabel: 'Privacy Policy',
@@ -130,14 +130,9 @@ for (const locale of ['vi', 'en'] as const) {
           });
           await expect(contents.getByRole('link')).toHaveCount(7);
           await expect(page.locator('[data-privacy-section]')).toHaveCount(7);
-          const dataItems = page.locator('#data-we-process li');
-          await expect(dataItems).toHaveCount(5);
-          for (let index = 0; index < 5; index += 1) {
-            await expect(dataItems.locator('strong').nth(index)).toHaveCSS(
-              'display',
-              'block',
-            );
-          }
+          await expect(page.locator('#data-we-process tbody tr')).toHaveCount(
+            6,
+          );
           for (let index = 0; index < sectionIds.length; index += 1) {
             const sectionId = sectionIds[index];
             await expect(contents.getByRole('link').nth(index)).toHaveAttribute(
@@ -214,7 +209,7 @@ for (const locale of ['vi', 'en'] as const) {
         );
         for (
           let tabs = 0;
-          tabs < 20 &&
+          tabs < 35 &&
           !(await firstLink.evaluate(
             (element) => element === document.activeElement,
           ));

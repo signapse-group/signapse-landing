@@ -1,0 +1,42 @@
+---
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="script-src 'self' 'unsafe-inline'"
+    />
+    <title>Signapse</title>
+  </head>
+  <body>
+    <script>
+      import { observe, persist, readChoice } from '../lib/consent';
+      const target = 'https://dev-dashboard.signapse.cloud';
+      if (
+        location.origin === 'https://dev.signapse.cloud' &&
+        window.parent !== window
+      ) {
+        const send = (error = false) =>
+          parent.postMessage(
+            { type: 'consent', choice: readChoice(), error },
+            target,
+          );
+        observe(() => send());
+        window.addEventListener('message', (e) => {
+          if (e.source !== parent || e.origin !== target) return;
+          if (e.data?.type === 'read') send();
+          if (
+            e.data?.type === 'save' &&
+            typeof e.data.preferences === 'boolean' &&
+            typeof e.data.analytics === 'boolean'
+          )
+            send(!persist(e.data.preferences, e.data.analytics));
+        });
+      }
+    </script>
+  </body>
+</html>

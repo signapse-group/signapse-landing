@@ -1,8 +1,7 @@
 ---
 import type { Locale } from '@/i18n/config';
-import { SIGNAPSE_VERCEL_ANALYTICS } from 'astro:env/server';
-import Analytics from '@vercel/analytics/astro';
-import SpeedInsights from '@vercel/speed-insights/astro';
+import { CookieSettings } from '@/components/landing/cookie-settings';
+import { cookies } from '@/i18n/cookies';
 import { landingMetadata } from '@/lib/landing-metadata';
 import landingStyles from '@/components/landing/landing-page.module.css';
 import '@/styles/global.css';
@@ -45,6 +44,10 @@ const canonical =
 <html lang={locale}>
   <head>
     <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:"
+    />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="robots"
@@ -85,11 +88,6 @@ const canonical =
     class={`${landingStyles.landingRoot} min-h-svh font-sans antialiased`}
   >
     <slot />
-    {SIGNAPSE_VERCEL_ANALYTICS && (
-      <>
-        <Analytics />
-        <SpeedInsights />
-      </>
-    )}
+    <CookieSettings locale={locale} copy={cookies[locale]} client:load />
   </body>
 </html>

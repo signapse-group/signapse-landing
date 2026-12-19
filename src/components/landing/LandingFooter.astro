@@ -1,4 +1,5 @@
 ---
+import { policies, titles } from '@/i18n/policies';
 import { Logo } from '@/components/logo';
 import type { Locale } from '@/i18n/config';
 import type { Dictionary } from '@/i18n/messages';
@@ -35,7 +36,7 @@ const exploreLinks = [
   data-landing-surface="dark"
   class={`${styles.darkSurface} bg-background`}
 >
-  <div class="mx-auto grid w-full max-w-7xl gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(10rem,0.7fr)_minmax(10rem,0.7fr)] lg:px-8">
+  <div class="mx-auto grid w-full max-w-7xl gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 xl:grid-cols-4 lg:px-8">
     <div class="flex max-w-md flex-col gap-4">
       <a
         href={getRelativeLocaleUrl(locale)}
@@ -66,6 +67,29 @@ const exploreLinks = [
       ))}
     </nav>
     <nav
+      aria-label={locale === 'vi' ? 'Chính sách' : 'Policies'}
+      class="flex flex-col items-start gap-3 text-sm"
+    >
+      <p class="font-semibold text-foreground">
+        {locale === 'vi' ? 'Chính sách' : 'Policies'}
+      </p>
+      {policies
+        .filter((key) => key !== 'privacy-policy' && key !== 'risk-disclosure')
+        .map((key) => (
+          <a class={styles.footerLink} href={withLocalePath('/' + key, locale)}>
+            {titles[key][locale]}
+          </a>
+        ))}
+      <button
+        type="button"
+        class={styles.footerLink}
+        data-cookie-settings
+        hidden
+      >
+        {locale === 'vi' ? 'Cài đặt cookie' : 'Cookie settings'}
+      </button>
+    </nav>
+    <nav
       aria-label={t.footer.contactHeading}
       class="flex flex-col items-start gap-3 text-sm"
     >
@@ -92,6 +116,14 @@ const exploreLinks = [
   </div>
   <div class="mx-auto flex w-full max-w-7xl flex-col gap-2 border-t border-border px-4 py-5 text-xs text-muted-foreground sm:flex-row sm:justify-between sm:px-6 lg:px-8">
     <span>{t.footer.copyright}</span>
-    <span>{t.footer.disclaimer}</span>
+    <div>
+      <span class="inline-block">{t.footer.disclaimer}</span>{' '}
+      <a
+        href={withLocalePath('/risk-disclosure', locale)}
+        class={styles.footerLink}
+      >
+        <u>{titles['risk-disclosure'][locale]}</u>
+      </a>
+    </div>
   </div>
 </footer>
