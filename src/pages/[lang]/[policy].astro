@@ -4,7 +4,13 @@ import styles from '@/components/landing/privacy-policy.module.css';
 import { SUPPORTED_LOCALES, type Locale } from '@/i18n/config';
 import { withLocalePath } from '@/i18n/routing';
 import { messages } from '@/i18n/messages';
-import { policies, titles, type Policy } from '@/i18n/policies';
+import { BILLING_ENABLED } from 'astro:env/server';
+import {
+  publishedPolicies,
+  policyEdition,
+  titles,
+  type Policy,
+} from '@/i18n/policies';
 import { selectRelease } from '@/lib/policy-versions';
 import { marked } from 'marked';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -12,7 +18,10 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 export const prerender = false;
 const locale = Astro.params.lang as Locale;
 const policy = Astro.params.policy as Policy;
-if (!SUPPORTED_LOCALES.includes(locale) || !policies.includes(policy))
+if (
+  !SUPPORTED_LOCALES.includes(locale) ||
+  !publishedPolicies(BILLING_ENABLED).includes(policy)
+)
   return new Response('Not found', { status: 404 });
 Astro.response.headers.set('Cache-Control', 'no-store, no-transform');
 const files = import.meta.glob<string>('../../legal/*/*/*.md', {
@@ -25,7 +34,7 @@ const pair = (version: string) => ({
   en: files['../../legal/' + version + '/en/' + policy + '.md'],
 });
 // The approved text has an editorial update date but no assigned legal effective date.
-const base = pair('v04');
+const base = pair(policyEdition(policy, BILLING_ENABLED));
 const requested = Astro.url.searchParams.get('version');
 const { current, selected, history, upcoming, archived } = selectRelease(
   [],

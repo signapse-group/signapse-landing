@@ -131,7 +131,7 @@ for (const locale of ['vi', 'en'] as const) {
           await expect(contents.getByRole('link')).toHaveCount(7);
           await expect(page.locator('[data-privacy-section]')).toHaveCount(7);
           await expect(page.locator('#data-we-process tbody tr')).toHaveCount(
-            6,
+            process.env.BILLING_ENABLED === 'true' ? 6 : 5,
           );
           for (let index = 0; index < sectionIds.length; index += 1) {
             const sectionId = sectionIds[index];

@@ -14,3 +14,19 @@ export const titles = {
 } as const;
 export type Policy = keyof typeof titles;
 export const policies = Object.keys(titles) as Policy[];
+
+export function publishedPolicies(billingEnabled: boolean) {
+  return policies.filter(
+    (p) => billingEnabled || p !== 'billing-refund-policy',
+  );
+}
+
+export function policyEdition(policy: Policy, billingEnabled: boolean) {
+  if (
+    billingEnabled ||
+    policy === 'cookie-policy' ||
+    policy === 'risk-disclosure'
+  )
+    return 'v04';
+  return 'trial';
+}

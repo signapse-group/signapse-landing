@@ -1,5 +1,6 @@
 ---
-import { policies, titles } from '@/i18n/policies';
+import { BILLING_ENABLED } from 'astro:env/server';
+import { publishedPolicies, titles } from '@/i18n/policies';
 import { Logo } from '@/components/logo';
 import type { Locale } from '@/i18n/config';
 import type { Dictionary } from '@/i18n/messages';
@@ -73,7 +74,7 @@ const exploreLinks = [
       <p class="font-semibold text-foreground">
         {locale === 'vi' ? 'Chính sách' : 'Policies'}
       </p>
-      {policies
+      {publishedPolicies(BILLING_ENABLED)
         .filter((key) => key !== 'privacy-policy' && key !== 'risk-disclosure')
         .map((key) => (
           <a class={styles.footerLink} href={withLocalePath('/' + key, locale)}>
