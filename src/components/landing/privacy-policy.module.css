@@ -186,7 +186,6 @@
   text-underline-offset: 3px;
 }
 .introduction a,
-.versions strong,
 .versions a[aria-current] {
   color: var(--landing-mint);
 }

@@ -24,30 +24,24 @@ const pair = (version: string) => ({
   vi: files['../../legal/' + version + '/vi/' + policy + '.md'],
   en: files['../../legal/' + version + '/en/' + policy + '.md'],
 });
-const updated = '2026-12-20';
+// The approved text has an editorial update date but no assigned legal effective date.
+const base = pair('v04');
+const requested = Astro.url.searchParams.get('version');
 const { current, selected, history, upcoming, archived } = selectRelease(
-  [
-    {
-      id: 'preview-1',
-      updated,
-      effective: '2026-12-20T00:00:00+07:00',
-      summary: { vi: 'Bản xem trước song ngữ.', en: 'Bilingual preview.' },
-      body: pair('v04'),
-    },
-    {
-      id: 'preview-2',
-      updated,
-      effective: '2027-04-01T00:00:00+07:00',
-      summary: {
-        vi: 'Thử chuyển phiên bản, giữ nguyên nội dung.',
-        en: 'Version switch test with unchanged text.',
-      },
-      body: pair('v04'),
-    },
-  ],
-  Astro.url.searchParams.get('version'),
+  [],
+  requested,
 );
-if (!selected) return new Response('Unavailable', { status: 503 });
+if (requested !== null && !archived && requested !== selected?.id) {
+  const params = new URLSearchParams(Astro.url.searchParams);
+  params.delete('version');
+  return Astro.redirect(
+    Astro.url.pathname + (params.size ? '?' + params.toString() : ''),
+    302,
+  );
+}
+const body = selected?.body ?? base;
+if (!body.vi?.trim() || !body.en?.trim())
+  return new Response('Unavailable', { status: 503 });
 if (archived)
   return Astro.redirect(Astro.url.pathname + '#history-' + archived.id, 302);
 const vi = locale === 'vi';
@@ -55,7 +49,7 @@ const dictionary = messages[locale];
 const copy = dictionary.landing.privacyPolicy;
 const title = titles[policy][locale];
 const canonicalPaths = { vi: '/vi/' + policy, en: '/en/' + policy };
-const [lead, ...blocks] = selected.body[locale]
+const [lead, ...blocks] = body[locale]
   .replaceAll('https://signapse.cloud/', '/')
   .replaceAll('\r', '')
   .split(/^## /m);
@@ -110,36 +104,44 @@ const fullTitle = title + ' — Signapse';
             set:html={marked.parse(intro, { async: false })}
           />
           <div class={styles.versions}>
-            <strong>
-              {vi
-                ? 'Bản xem trước DEV · Ngày mô phỏng, chưa có hiệu lực pháp lý'
-                : 'DEV preview · Simulated dates, no legal effect'}
-            </strong>
             <p>
-              {vi ? 'Phiên bản' : 'Version'} {selected.id} ·{' '}
-              {vi ? 'Cập nhật' : 'Last updated'} {selected.updated} ·{' '}
-              {vi ? 'Có hiệu lực từ' : 'Effective from'}{' '}
-              {date(selected.effective)}
+              {vi ? 'Cập nhật' : 'Last updated'}{' '}
+              <time datetime={selected?.updated ?? '2026-12-20'}>
+                {selected?.updated ?? '2026-12-20'}
+              </time>
             </p>
-            <nav aria-label={vi ? 'Phiên bản' : 'Versions'}>
-              {[current, ...upcoming].map((r) => (
-                <a
-                  href={r === current ? Astro.url.pathname : '?version=' + r.id}
-                  aria-current={selected === r ? 'page' : undefined}
-                >
-                  {r === current
-                    ? vi
-                      ? 'Đang áp dụng'
-                      : 'Current'
-                    : vi
-                      ? 'Sắp có hiệu lực'
-                      : 'Upcoming'}{' '}
-                  · {r.id}
-                </a>
-              ))}
-            </nav>
-            {selected !== current && <p>{selected.summary[locale]}</p>}
-            {selected.sections?.map((part) => (
+            {selected && (
+              <p>
+                {vi ? 'Phiên bản' : 'Version'} {selected.id} ·{' '}
+                {vi ? 'Có hiệu lực từ' : 'Effective from'}{' '}
+                {date(selected.effective)}
+              </p>
+            )}
+            {upcoming.length > 0 && (
+              <nav aria-label={vi ? 'Phiên bản' : 'Versions'}>
+                {[...history.slice(0, 1), ...upcoming].map((r) => (
+                  <a
+                    href={
+                      r === current ? Astro.url.pathname : '?version=' + r.id
+                    }
+                    aria-current={selected === r ? 'page' : undefined}
+                  >
+                    {r === current
+                      ? vi
+                        ? 'Đang áp dụng'
+                        : 'Current'
+                      : vi
+                        ? 'Sắp có hiệu lực'
+                        : 'Upcoming'}{' '}
+                    · {r.id}
+                  </a>
+                ))}
+              </nav>
+            )}
+            {selected && selected !== current && (
+              <p>{selected.summary[locale]}</p>
+            )}
+            {selected?.sections?.map((part) => (
               <p>
                 {part.label[locale]} ·{' '}
                 {vi ? 'Có hiệu lực từ' : 'Effective from'}{' '}
@@ -180,14 +182,16 @@ const fullTitle = title + ' — Signapse';
               <div set:html={s.html} />
             </section>
           ))}
-          <section class={styles.section}>
-            <h2>{vi ? 'Lịch sử thay đổi' : 'Change history'}</h2>
-            {history.map((r) => (
-              <p class={styles.section} id={'history-' + r.id}>
-                {date(r.effective)} · {r.id} · {r.summary[locale]}
-              </p>
-            ))}
-          </section>
+          {history.length > 0 && (
+            <section class={styles.section}>
+              <h2>{vi ? 'Lịch sử thay đổi' : 'Change history'}</h2>
+              {history.map((r) => (
+                <p class={styles.section} id={'history-' + r.id}>
+                  {date(r.effective)} · {r.id} · {r.summary[locale]}
+                </p>
+              ))}
+            </section>
+          )}
         </article>
       </div>
     </main>
