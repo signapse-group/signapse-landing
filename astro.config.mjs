@@ -9,9 +9,7 @@ if (
   process.env.GITHUB_REF === 'refs/heads/main' ||
   process.env.SIGNAPSE_PUBLIC_ORIGIN === 'https://signapse.cloud'
 ) {
-  throw new Error(
-    'Legal previews are restricted to DEV. Publication requires approval.',
-  );
+  throw new Error('Production deployment requires separate authorization.');
 }
 
 export default defineConfig({
