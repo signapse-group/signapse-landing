@@ -31,6 +31,11 @@ export default defineConfig({
   },
   env: {
     schema: {
+      BILLING_ENABLED: envField.boolean({
+        context: 'server',
+        access: 'public',
+        default: false,
+      }),
       SIGNAPSE_BUILD_REVISION: envField.string({
         context: 'server',
         access: 'public',

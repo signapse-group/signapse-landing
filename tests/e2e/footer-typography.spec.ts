@@ -64,7 +64,9 @@ for (const locale of ['vi', 'en'] as const) {
             );
           }
           const footer = page.locator('[data-landing-part="footer"]');
-          await expect(footer.getByRole('link')).toHaveCount(14);
+          await expect(footer.getByRole('link')).toHaveCount(
+            process.env.BILLING_ENABLED === 'true' ? 14 : 13,
+          );
           await expect(
             footer.getByRole('link', {
               name:

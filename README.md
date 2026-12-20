@@ -2,7 +2,7 @@
 
 Repository Astro này nhận task để **implement landing Signapse**: source, nội dung VI/EN trong code, runtime assets/demo, tests, runbook và bằng chứng thực thi. Requirement/design, copy contract, Pen/prototype, nghiên cứu và ADR thuộc [signapse-planing](https://github.com/signapse-group/signapse-planing/blob/main/ui-design/references/landing/README.md) từ **2026-10-06**. Baseline implementation đã được người dùng xác nhận ngày **2026-10-04**.
 
-Astro prerender landing cho `/`, `/vi` và `/en`; root hiển thị tiếng Việt. Sáu chính sách VI/EN trên DEV dùng [Worker và nội dung chính thức](docs/architecture.md#chính-sách-song-ngữ). Các route `/vi/blogs` và `/en/blogs` cùng trang chi tiết được render theo từng request trong Cloudflare Worker, lấy bài từ public API. React islands sở hữu header/capability, Hero WebGL, bốn demo và Audience. Nội dung SSR, SVG fallback và native navigation vẫn hữu ích khi JavaScript hoặc WebGL không khả dụng. Các demo dùng dữ liệu mẫu và timeline trong repo, không gọi backend.
+Astro prerender landing cho `/`, `/vi` và `/en`; root hiển thị tiếng Việt. Các chính sách VI/EN trên DEV dùng [Worker và nội dung chính thức](docs/architecture.md#chính-sách-song-ngữ). Các route `/vi/blogs` và `/en/blogs` cùng trang chi tiết được render theo từng request trong Cloudflare Worker, lấy bài từ public API. React islands sở hữu header/capability, Hero WebGL, bốn demo và Audience. Nội dung SSR, SVG fallback và native navigation vẫn hữu ích khi JavaScript hoặc WebGL không khả dụng. Các demo dùng dữ liệu mẫu và timeline trong repo, không gọi backend.
 
 Đọc [mục lục tài liệu](docs/README.md), [contract landing tại planning](https://github.com/signapse-group/signapse-planing/blob/main/ui-design/references/landing/LANDING.md), [kiến trúc implementation](docs/architecture.md) và [kiểm chứng](docs/verification/README.md). Task tham chiếu design/AC đã duyệt; thay đổi requirement/design được xử lý tại planning. Source nằm trong `src/`, runtime assets trong `public/`, model/browser tests trong `tests/`.
 
@@ -61,6 +61,10 @@ Mục Liên hệ dẫn tới `#access` trên landing và `/{locale}#access` từ
 Request-language negotiation và domain redirects cần cấu hình tại hosting. Hosted CI và deployment được kiểm chứng trong quy trình release; production preview chạy cả static homepage lẫn Worker SSR cho blog.
 
 Footer DEV có thêm nhóm chính sách, cài đặt cookie và liên kết rủi ro. Footer gồm brand, Khám phá (Tính năng/Xem demo/Dành cho ai/Blog/Chính sách quyền riêng tư) và Liên hệ (Gửi lời nhắn/email/điện thoại); Privacy Policy xuất hiện sau Blog, labels phản ánh đúng đích, mobile links tối thiểu 44 px. Typography landing giữ copy: Hero 32/48/56 px, Audience H2 30/36 px như Providers/contact, Audience item titles 18/20/22 px. Các ngưỡng là base/640/1024 px; showcase và Blog không đổi kích thước chữ.
+
+## Chính sách trong giai đoạn dùng thử
+
+Mặc định `BILLING_ENABLED=false` hiển thị năm chính sách mỗi ngôn ngữ. Đường dẫn Billing trả 404. Xem [cách chọn nội dung và kiểm tra trước khi bật lại](docs/architecture.md#chính-sách-song-ngữ).
 
 ## Deploy dev và public
 
