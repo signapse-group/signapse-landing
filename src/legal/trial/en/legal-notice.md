@@ -4,7 +4,7 @@ Signapse is the market information and analysis service operated under the Signa
 
 - Tax identification number **0319754178**
 - Address — 174/25/28 Nguyễn Thiện Thuật, Phường Bàn Cờ, TP Hồ Chí Minh, Vietnam
-- Support, complaints and reinstatement — [access@signapse.cloud](mailto:access@signapse.cloud)
+- Support, complaints and reinstatement — [support@signapse.cloud](mailto:support@signapse.cloud)
 
 ## 1. File a complaint or request reinstatement
 
@@ -22,7 +22,7 @@ An extension never extends deadlines for acknowledgement or data rights.
 
 ## 3. If you disagree with our decision
 
-Reply to [access@signapse.cloud](mailto:access@signapse.cloud) explaining what you would like reconsidered. We offer one internal review per complaint and email the result within **7 business days** of receiving the review request, without extension. You may complain to a competent authority or bring a court claim without completing this process or negotiating first.
+Reply to [support@signapse.cloud](mailto:support@signapse.cloud) explaining what you would like reconsidered. We offer one internal review per complaint and email the result within **7 business days** of receiving the review request, without extension. You may complain to a competent authority or bring a court claim without completing this process or negotiating first.
 
 We use Vietnam time (UTC+7). Business days are Monday through Friday excluding Vietnamese public holidays. Shorter mandatory deadlines take priority.
 

@@ -14,7 +14,7 @@ AI có thể sai và dữ liệu có thể chậm hoặc thiếu. Bạn quyết 
 
 ## 3. Tài khoản và nội dung
 
-Mỗi tài khoản dành cho một cá nhân. Hãy cung cấp thông tin chính xác, giữ kín thông tin đăng nhập và báo cho [access@signapse.cloud](mailto:access@signapse.cloud) nếu nghi ngờ truy cập trái phép. Bạn không được dùng chung tài khoản, kể cả với người thân, cho thuê hoặc bán lại tài khoản ở bất kỳ gói nào.
+Mỗi tài khoản dành cho một cá nhân. Hãy cung cấp thông tin chính xác, giữ kín thông tin đăng nhập và báo cho [support@signapse.cloud](mailto:support@signapse.cloud) nếu nghi ngờ truy cập trái phép. Bạn không được dùng chung tài khoản, kể cả với người thân, cho thuê hoặc bán lại tài khoản ở bất kỳ gói nào.
 
 Bạn giữ các quyền của mình đối với ghi chú, câu hỏi và nội dung bạn gửi. Chỉ gửi nội dung bạn có quyền sử dụng và cho phép chúng tôi xử lý trong phạm vi cần để cung cấp dịch vụ bạn yêu cầu. Xem [Chính sách quyền riêng tư](https://signapse.cloud/vi/privacy-policy) về cách xử lý dữ liệu và sử dụng dịch vụ AI bên ngoài.
 
@@ -34,7 +34,7 @@ Với vi phạm thông thường, chúng tôi cảnh báo lần đầu và tạm
 
 Chúng tôi có thể tạm khóa ngay không báo trước nếu bạn gian lận thanh toán, tấn công hệ thống, đánh cắp dữ liệu, khai thác trái phép hệ thống, bán lại tài khoản, thu thập dữ liệu tự động trái phép hoặc cố tình vượt giới hạn sử dụng. Các hành vi này đều bị cấm.
 
-Tạm khóa hạn chế truy cập và dừng ngay gia hạn cùng mọi lần thử thu còn lại. Tài khoản vẫn tồn tại. Gửi đề nghị mở khóa đến [access@signapse.cloud](mailto:access@signapse.cloud). Chúng tôi xem xét từng trường hợp và quyết định mở khóa hoặc giữ nguyên. Tài khoản không tự mở theo thời gian. Mở khóa không tự bật gia hạn hay thu phí.
+Tạm khóa hạn chế truy cập và dừng ngay gia hạn cùng mọi lần thử thu còn lại. Tài khoản vẫn tồn tại. Gửi đề nghị mở khóa đến [support@signapse.cloud](mailto:support@signapse.cloud). Chúng tôi xem xét từng trường hợp và quyết định mở khóa hoặc giữ nguyên. Tài khoản không tự mở theo thời gian. Mở khóa không tự bật gia hạn hay thu phí.
 
 - Nếu khóa đúng, hạn cũ giữ nguyên. Khi mở khóa, bạn dùng thời gian còn lại hoặc đăng ký lại nếu đã hết hạn.
 - Nếu TIF xác nhận khóa nhầm, từ ngày mở khóa bạn được dùng đủ số ngày còn tại lúc bị khóa, kể cả khi hạn cũ đã qua. Bạn không cần trả thêm hay đăng ký lại.
@@ -49,7 +49,7 @@ Nếu Signapse chủ động ngừng dịch vụ vĩnh viễn giữa kỳ, chún
 
 TIF chỉ giới hạn trách nhiệm trong phạm vi pháp luật cho phép. Không có mức trần cố định hoặc tính theo phí đã trả. Dùng Free hay gặp sai sót AI, dữ liệu chậm hoặc tổn thất đầu tư không làm mất quyền của người tiêu dùng hoặc miễn toàn bộ trách nhiệm của TIF.
 
-Pháp luật Việt Nam điều chỉnh thỏa thuận này. Bạn giữ mọi quyền bắt buộc tại thị trường áp dụng. Chúng tôi ưu tiên thương lượng qua [access@signapse.cloud](mailto:access@signapse.cloud). Nếu không đạt thỏa thuận, các bên có thể yêu cầu tòa án có thẩm quyền giải quyết. Bạn có thể khiếu nại hoặc khởi kiện mà không cần thương lượng hay hoàn tất thủ tục nội bộ.
+Pháp luật Việt Nam điều chỉnh thỏa thuận này. Bạn giữ mọi quyền bắt buộc tại thị trường áp dụng. Chúng tôi ưu tiên thương lượng qua [support@signapse.cloud](mailto:support@signapse.cloud). Nếu không đạt thỏa thuận, các bên có thể yêu cầu tòa án có thẩm quyền giải quyết. Bạn có thể khiếu nại hoặc khởi kiện mà không cần thương lượng hay hoàn tất thủ tục nội bộ.
 
 Theo [quy trình khiếu nại](https://signapse.cloud/vi/legal-notice), từ khi nhận khiếu nại chúng tôi xác nhận trong 3 ngày làm việc và giải quyết trong 14 ngày làm việc. Vụ phức tạp có thể gia hạn một lần tối đa 14 ngày làm việc từ hạn cũ (tổng cộng tối đa 28), sau khi báo lý do và hạn mới trước hạn cũ. Chúng tôi trả lời một lần xem xét lại qua email trong 7 ngày làm việc từ khi nhận yêu cầu, không gia hạn. Hạn hoàn tiền riêng là 7 ngày làm việc từ khi nhận đủ thông tin xác minh. Việc bổ sung không lùi hạn khiếu nại.
 

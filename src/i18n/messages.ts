@@ -443,7 +443,7 @@ export const vi = {
       submissionError:
         'Chưa xác nhận được yêu cầu của bạn. Thông tin đã nhập được giữ lại để bạn thử lại.',
       noJavaScript:
-        'Bật JavaScript để gửi form hoặc liên hệ qua email access@signapse.cloud.',
+        'Bật JavaScript để gửi form hoặc liên hệ qua email support@signapse.cloud.',
     },
     footer: {
       description:
@@ -453,7 +453,7 @@ export const vi = {
       sendMessage: 'Gửi lời nhắn',
       copyright: '© 2026 Signapse. All rights reserved.',
       disclaimer: 'Phân tích của AI có thể sai và không bảo đảm lợi nhuận.',
-      requestAccessEmail: 'access@signapse.cloud',
+      requestAccessEmail: 'support@signapse.cloud',
       brandLabel: 'Signapse — Trang chủ',
     },
     metadata: {
@@ -918,7 +918,7 @@ export const en: Dictionary = {
       submissionError:
         'We could not confirm your request. Your input has been kept so you can try again.',
       noJavaScript:
-        'Enable JavaScript to submit the form, or email access@signapse.cloud.',
+        'Enable JavaScript to submit the form, or email support@signapse.cloud.',
     },
     footer: {
       description:
@@ -928,7 +928,7 @@ export const en: Dictionary = {
       sendMessage: 'Send a message',
       copyright: '© 2026 Signapse. All rights reserved.',
       disclaimer: 'AI analysis can be wrong and does not guarantee returns.',
-      requestAccessEmail: 'access@signapse.cloud',
+      requestAccessEmail: 'support@signapse.cloud',
       brandLabel: 'Signapse — Home',
     },
     metadata: {

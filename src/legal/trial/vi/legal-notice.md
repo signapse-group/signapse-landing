@@ -4,7 +4,7 @@ Signapse là thương hiệu dịch vụ thông tin và phân tích thị trư�
 
 - Mã số thuế **0319754178**
 - Địa chỉ 174/25/28 Nguyễn Thiện Thuật, Phường Bàn Cờ, TP Hồ Chí Minh, Việt Nam
-- Hỗ trợ, khiếu nại và mở khóa qua [access@signapse.cloud](mailto:access@signapse.cloud)
+- Hỗ trợ, khiếu nại và mở khóa qua [support@signapse.cloud](mailto:support@signapse.cloud)
 
 ## 1. Gửi khiếu nại hoặc đề nghị mở khóa
 
@@ -22,7 +22,7 @@ Gia hạn khiếu nại không kéo dài hạn xác nhận tiếp nhận hay th�
 
 ## 3. Nếu bạn không đồng ý với kết quả
 
-Phản hồi qua [access@signapse.cloud](mailto:access@signapse.cloud) và nêu điểm cần xem xét lại. Mỗi khiếu nại được xem xét lại nội bộ một lần. Chúng tôi gửi kết quả qua email trong **7 ngày làm việc** từ khi nhận yêu cầu xem xét lại, không gia hạn. Bạn vẫn có thể khiếu nại với cơ quan có thẩm quyền hoặc khởi kiện mà không cần hoàn thành quy trình này hay thương lượng trước.
+Phản hồi qua [support@signapse.cloud](mailto:support@signapse.cloud) và nêu điểm cần xem xét lại. Mỗi khiếu nại được xem xét lại nội bộ một lần. Chúng tôi gửi kết quả qua email trong **7 ngày làm việc** từ khi nhận yêu cầu xem xét lại, không gia hạn. Bạn vẫn có thể khiếu nại với cơ quan có thẩm quyền hoặc khởi kiện mà không cần hoàn thành quy trình này hay thương lượng trước.
 
 Chúng tôi dùng giờ Việt Nam (UTC+7). Ngày làm việc là thứ Hai đến thứ Sáu, trừ ngày lễ tại Việt Nam. Nếu pháp luật yêu cầu thời hạn ngắn hơn, chúng tôi áp dụng thời hạn đó.
 

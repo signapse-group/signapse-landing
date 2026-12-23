@@ -22,4 +22,4 @@ Automated monitoring and analysis give Signapse no authority to trade for you. Y
 
 ## 4. Report incorrect data
 
-Send the symbol, time and any supporting source to [access@signapse.cloud](mailto:access@signapse.cloud). See [how to complain](https://signapse.cloud/en/legal-notice) and our [Terms of Service](https://signapse.cloud/en/terms-of-service). This disclosure preserves the mandatory obligations of CÔNG TY TNHH TIF and your rights to complain or bring a court claim, including on Free.
+Send the symbol, time and any supporting source to [support@signapse.cloud](mailto:support@signapse.cloud). See [how to complain](https://signapse.cloud/en/legal-notice) and our [Terms of Service](https://signapse.cloud/en/terms-of-service). This disclosure preserves the mandatory obligations of CÔNG TY TNHH TIF and your rights to complain or bring a court claim, including on Free.
