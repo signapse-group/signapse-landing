@@ -547,7 +547,7 @@ export const vi = {
       submissionError:
         'Chưa xác nhận được yêu cầu của bạn. Thông tin đã nhập được giữ lại để bạn thử lại.',
       noJavaScript:
-        'Bật JavaScript để gửi form hoặc liên hệ qua email access@signapse.cloud.',
+        'Bật JavaScript để gửi form hoặc liên hệ qua email support@signapse.cloud.',
     },
     footer: {
       description:
@@ -558,7 +558,7 @@ export const vi = {
       copyright: '© 2026 Signapse. All rights reserved.',
       disclaimer:
         'Gợi ý giao dịch được tổng hợp từ bối cảnh thị trường hiện có và có thể thiếu, trễ hoặc sai. Không có kết quả nào được đảm bảo. Bạn tự chịu trách nhiệm cho quyết định của mình và Signapse không thực hiện lệnh thay bạn.',
-      requestAccessEmail: 'access@signapse.cloud',
+      requestAccessEmail: 'support@signapse.cloud',
       brandLabel: 'Signapse — Trang chủ',
     },
     metadata: {
@@ -1127,7 +1127,7 @@ export const en: Dictionary = {
       submissionError:
         'We could not confirm your request. Your input has been kept so you can try again.',
       noJavaScript:
-        'Enable JavaScript to submit the form, or email access@signapse.cloud.',
+        'Enable JavaScript to submit the form, or email support@signapse.cloud.',
     },
     footer: {
       description:
@@ -1138,7 +1138,7 @@ export const en: Dictionary = {
       copyright: '© 2026 Signapse. All rights reserved.',
       disclaimer:
         'Trading guidance is generated from available market context and may be incomplete, stale, or wrong. Outcomes are not guaranteed. You are responsible for your decisions, and Signapse does not execute trades for you.',
-      requestAccessEmail: 'access@signapse.cloud',
+      requestAccessEmail: 'support@signapse.cloud',
       brandLabel: 'Signapse — Home',
     },
     metadata: {

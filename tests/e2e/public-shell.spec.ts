@@ -150,7 +150,7 @@ for (const locale of ['vi', 'en'] as const) {
               await expect(menuTrigger).toHaveCSS('border-radius', '8px');
             }
             await expect(
-              page.locator('footer a[href^="mailto:access@signapse.cloud"]'),
+              page.locator('footer a[href^="mailto:support@signapse.cloud"]'),
             ).toHaveCount(1);
             await expect(
               page.locator('footer a[href="tel:+84933809936"]'),

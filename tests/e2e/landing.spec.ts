@@ -50,7 +50,7 @@ const contactCopy = {
     submissionError:
       'Chưa xác nhận được yêu cầu của bạn. Thông tin đã nhập được giữ lại để bạn thử lại.',
     noJavaScript:
-      'Bật JavaScript để gửi form hoặc liên hệ qua email access@signapse.cloud.',
+      'Bật JavaScript để gửi form hoặc liên hệ qua email support@signapse.cloud.',
   },
   en: {
     title: 'Send a message',
@@ -73,7 +73,7 @@ const contactCopy = {
     submissionError:
       'We could not confirm your request. Your input has been kept so you can try again.',
     noJavaScript:
-      'Enable JavaScript to submit the form, or email access@signapse.cloud.',
+      'Enable JavaScript to submit the form, or email support@signapse.cloud.',
   },
 } as const;
 
@@ -210,7 +210,7 @@ for (const locale of ['vi', 'en'] as const) {
       ),
     ).toBeVisible();
     await expect(page.locator('[data-landing-part="footer"]')).toContainText(
-      'access@signapse.cloud',
+      'support@signapse.cloud',
     );
     const blogLink = page
       .locator('[data-landing-part="header"] nav')
@@ -1049,7 +1049,7 @@ for (const locale of ['vi', 'en'] as const) {
       ),
     ).toBeVisible();
     await expect(page.locator('[data-landing-part="footer"]')).toContainText(
-      'access@signapse.cloud',
+      'support@signapse.cloud',
     );
   });
 
@@ -1137,7 +1137,7 @@ for (const locale of ['vi', 'en'] as const) {
         section.getByText(copy.noJavaScript, { exact: true }),
       ).toBeVisible();
       await expect(section.locator('a[href^="mailto:"]')).toContainText(
-        'access@signapse.cloud',
+        'support@signapse.cloud',
       );
       await expect(section.locator('#contact-request-form')).toHaveCount(0);
       await expect(section.getByRole('status')).toHaveCount(0);
