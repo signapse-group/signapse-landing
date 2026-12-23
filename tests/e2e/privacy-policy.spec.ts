@@ -160,7 +160,7 @@ for (const locale of ['vi', 'en'] as const) {
             explore.getByRole('link', { name: copy.footerLabel, exact: true }),
           ).toHaveAttribute('href', route);
           await expect(
-            footer.locator('a[href^="mailto:access@signapse.cloud"]'),
+            footer.locator('a[href^="mailto:support@signapse.cloud"]'),
           ).toHaveCount(1);
           await expect(footer.locator('a[href="tel:+84933809936"]')).toHaveText(
             '0933.80.99.36',

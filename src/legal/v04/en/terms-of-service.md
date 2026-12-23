@@ -14,7 +14,7 @@ AI can make mistakes and data can be delayed or incomplete. You decide whether t
 
 ## 3. Accounts and content
 
-Each account is for one person. Provide accurate information, keep login details private and report suspected unauthorised access to [access@signapse.cloud](mailto:access@signapse.cloud). On all plans, you may not share your account, even with family, rent it out or resell it.
+Each account is for one person. Provide accurate information, keep login details private and report suspected unauthorised access to [support@signapse.cloud](mailto:support@signapse.cloud). On all plans, you may not share your account, even with family, rent it out or resell it.
 
 You retain your rights in notes, questions and other submissions. Submit only material you have permission to use and allow us to process it as needed to provide the service you request. Our [Privacy Policy](https://signapse.cloud/en/privacy-policy) explains how we handle data and use external AI services.
 
@@ -34,7 +34,7 @@ We issue a warning for a first ordinary violation and suspend the account for a 
 
 We may suspend immediately without warning for payment fraud, system attacks, data theft, unauthorised exploitation of our systems, account resale, unauthorised automated data collection or deliberately bypassing usage limits. All seven activities are prohibited.
 
-Suspension restricts access and immediately stops renewal and pending retries. Your account remains open. Request reinstatement at [access@signapse.cloud](mailto:access@signapse.cloud). We review each case and either restore access or uphold the suspension. Suspensions do not expire automatically. Reinstatement neither enables renewal automatically nor triggers a charge.
+Suspension restricts access and immediately stops renewal and pending retries. Your account remains open. Request reinstatement at [support@signapse.cloud](mailto:support@signapse.cloud). We review each case and either restore access or uphold the suspension. Suspensions do not expire automatically. Reinstatement neither enables renewal automatically nor triggers a charge.
 
 - If justified, the original expiry stands. Use any remaining time after reinstatement or subscribe again if the plan expired.
 - If TIF confirms a mistake, all days remaining at suspension are restored from the date of reinstatement, even after the original expiry. No extra payment or new subscription is required.
@@ -49,7 +49,7 @@ If Signapse permanently discontinues the service during a paid term, we refund t
 
 TIF limits liability only as applicable law permits. No fixed or fee-based cap applies. Using Free, AI errors, delayed data or investment losses neither remove consumer rights nor release TIF from all liability.
 
-Vietnamese law governs this agreement. You retain mandatory rights in your market. We prefer to negotiate through [access@signapse.cloud](mailto:access@signapse.cloud). If unresolved, either party may bring the dispute before a competent court. You can complain or bring a claim without negotiating or completing internal procedures first.
+Vietnamese law governs this agreement. You retain mandatory rights in your market. We prefer to negotiate through [support@signapse.cloud](mailto:support@signapse.cloud). If unresolved, either party may bring the dispute before a competent court. You can complain or bring a claim without negotiating or completing internal procedures first.
 
 Under our [complaints process](https://signapse.cloud/en/legal-notice), we acknowledge complaints within 3 business days and resolve them within 14 business days of receipt. Complex cases may take one extension of up to 14 business days from the original deadline (28 total) if we give reasons and the new deadline before the original one expires. We email one internal review decision within 7 business days of receiving the review request, without extension. Refunds have a separate processing deadline of 7 business days from receipt of sufficient verification details. Additional information does not reset the complaint deadline.
 

@@ -22,4 +22,4 @@ Tự động hóa trong việc theo dõi và phân tích không trao quyền gia
 
 ## 4. Báo dữ liệu sai
 
-Gửi mã tài sản, thời điểm và nguồn đối chiếu nếu có đến [access@signapse.cloud](mailto:access@signapse.cloud). Xem [cách khiếu nại](https://signapse.cloud/vi/legal-notice) và [Điều khoản dịch vụ](https://signapse.cloud/vi/terms-of-service). Cảnh báo này không loại trừ trách nhiệm bắt buộc của CÔNG TY TNHH TIF hoặc hạn chế quyền khiếu nại, khởi kiện của bạn, kể cả khi dùng Free.
+Gửi mã tài sản, thời điểm và nguồn đối chiếu nếu có đến [support@signapse.cloud](mailto:support@signapse.cloud). Xem [cách khiếu nại](https://signapse.cloud/vi/legal-notice) và [Điều khoản dịch vụ](https://signapse.cloud/vi/terms-of-service). Cảnh báo này không loại trừ trách nhiệm bắt buộc của CÔNG TY TNHH TIF hoặc hạn chế quyền khiếu nại, khởi kiện của bạn, kể cả khi dùng Free.

@@ -8,7 +8,7 @@ Bạn phải từ đủ 18 tuổi để sử dụng Signapse, kể cả gói Fre
 
 Gói Free miễn phí và không tự chuyển sang gói trả phí. Signapse không cung cấp thời gian dùng thử gói trả phí. Để mua, bạn chọn kỳ tháng hoặc năm và xác nhận đăng ký tự động gia hạn.
 
-Trước khi bạn xác nhận thanh toán, thông tin đơn hàng cho biết bên bán, bên thu tiền, giá theo kỳ, đồng tiền thanh toán, thuế, phí và tổng số tiền phải trả. Hãy kiểm tra thời điểm thu lần đầu, thời điểm bắt đầu quyền truy cập và lịch gia hạn của gói. Để nhận hóa đơn, làm theo hướng dẫn của bên xuất hóa đơn ghi trên thông tin thanh toán. Nếu cần hỗ trợ, gửi mã giao dịch đến [access@signapse.cloud](mailto:access@signapse.cloud).
+Trước khi bạn xác nhận thanh toán, thông tin đơn hàng cho biết bên bán, bên thu tiền, giá theo kỳ, đồng tiền thanh toán, thuế, phí và tổng số tiền phải trả. Hãy kiểm tra thời điểm thu lần đầu, thời điểm bắt đầu quyền truy cập và lịch gia hạn của gói. Để nhận hóa đơn, làm theo hướng dẫn của bên xuất hóa đơn ghi trên thông tin thanh toán. Nếu cần hỗ trợ, gửi mã giao dịch đến [support@signapse.cloud](mailto:support@signapse.cloud).
 
 ## 2. Khi nào bạn sẽ bị thu phí tiếp?
 
@@ -27,7 +27,7 @@ Kỳ đã trả và các lần gia hạn chưa đủ thời gian báo trước g
 
 ## 4. Cách dừng gia hạn
 
-Làm theo hướng dẫn tắt gia hạn trong email nhắc gia hạn của gói. Nếu không thể truy cập, liên hệ ngay [access@signapse.cloud](mailto:access@signapse.cloud) để được hỗ trợ. Bạn có thể tắt bất cứ lúc nào **trước thời điểm thu phí**, kể cả lúc 09:59 nếu lịch thu là 10:00 cùng ngày.
+Làm theo hướng dẫn tắt gia hạn trong email nhắc gia hạn của gói. Nếu không thể truy cập, liên hệ ngay [support@signapse.cloud](mailto:support@signapse.cloud) để được hỗ trợ. Bạn có thể tắt bất cứ lúc nào **trước thời điểm thu phí**, kể cả lúc 09:59 nếu lịch thu là 10:00 cùng ngày.
 
 Bạn tiếp tục dùng đến hết kỳ đã trả và không bị thu kỳ sau. Tắt gia hạn không đóng tài khoản, không gửi yêu cầu hoàn tiền và không tự động hoàn phí thời gian còn lại. Nếu lần thu đã thất bại, áp dụng mục 5.
 
@@ -43,7 +43,7 @@ Khi chuyển về Free, quyền trả phí kết thúc. Chúng tôi không thử
 
 ## 6. Khi nào được hoàn tiền?
 
-**Đổi ý sau lần mua đầu tiên.** Với cả gói tháng và năm, gửi yêu cầu đến [access@signapse.cloud](mailto:access@signapse.cloud) chậm nhất 168 giờ (7 ngày liên tục, gồm cuối tuần và ngày lễ) từ thời điểm thanh toán thành công lần đầu. Thời gian dùng Free không tính vào hạn này. Nếu thanh toán lúc 15:30 ngày 1 tháng 3, bạn có thể gửi đến đúng 15:30 ngày 8 tháng 3. Gia hạn, kể cả thu lại thành công, không mở lại quyền này.
+**Đổi ý sau lần mua đầu tiên.** Với cả gói tháng và năm, gửi yêu cầu đến [support@signapse.cloud](mailto:support@signapse.cloud) chậm nhất 168 giờ (7 ngày liên tục, gồm cuối tuần và ngày lễ) từ thời điểm thanh toán thành công lần đầu. Thời gian dùng Free không tính vào hạn này. Nếu thanh toán lúc 15:30 ngày 1 tháng 3, bạn có thể gửi đến đúng 15:30 ngày 8 tháng 3. Gia hạn, kể cả thu lại thành công, không mở lại quyền này.
 
 Bạn vẫn dùng gói trong khi chờ xét. Nếu yêu cầu hợp lệ, chúng tôi hoàn **100% số tiền đã trả cho lần mua đầu**. Quyền trả phí kết thúc ngay lúc duyệt, dù chúng tôi duyệt sau hạn gửi hoặc tiền về sau đó.
 
@@ -53,7 +53,7 @@ Bạn vẫn dùng gói trong khi chờ xét. Nếu yêu cầu hợp lệ, chúng
 
 ## 7. Cách yêu cầu và thời điểm nhận tiền
 
-Gửi đến [access@signapse.cloud](mailto:access@signapse.cloud) địa chỉ email tài khoản, lý do yêu cầu, thời điểm, số tiền, đồng tiền và mã giao dịch nếu có. Không gửi mật khẩu, mã xác thực hay toàn bộ thông tin thẻ.
+Gửi đến [support@signapse.cloud](mailto:support@signapse.cloud) địa chỉ email tài khoản, lý do yêu cầu, thời điểm, số tiền, đồng tiền và mã giao dịch nếu có. Không gửi mật khẩu, mã xác thực hay toàn bộ thông tin thẻ.
 
 Thời điểm bạn gửi yêu cầu đầu tiên quyết định việc đáp ứng hạn 168 giờ. Chúng tôi xử lý trong **7 ngày làm việc** từ lúc nhận đủ thông tin xác minh giao dịch. Nếu email đầu tiên đã đủ, thời hạn bắt đầu khi chúng tôi nhận email đó. Nếu bạn gửi ở giờ thứ 167 và chúng tôi nhận đủ thông tin ở giờ thứ 190, yêu cầu vẫn đúng hạn và thời hạn xử lý bắt đầu ở giờ thứ 190.
 
@@ -61,6 +61,6 @@ Chúng tôi thông báo kết quả qua email. Nếu duyệt, chúng tôi xác n
 
 ## 8. Nếu tài khoản bị tạm khóa
 
-Chúng tôi dừng ngay gia hạn và mọi lần thử thu còn lại, kể cả trong 3 ngày chờ. Hết thời gian chờ không tự mở khóa. Gửi yêu cầu mở khóa đến [access@signapse.cloud](mailto:access@signapse.cloud). Mở khóa không tự bật lại gia hạn hoặc phát sinh khoản thu.
+Chúng tôi dừng ngay gia hạn và mọi lần thử thu còn lại, kể cả trong 3 ngày chờ. Hết thời gian chờ không tự mở khóa. Gửi yêu cầu mở khóa đến [support@signapse.cloud](mailto:support@signapse.cloud). Mở khóa không tự bật lại gia hạn hoặc phát sinh khoản thu.
 
 Nếu khóa đúng, hạn cũ giữ nguyên. Khi được mở khóa, bạn dùng phần còn lại hoặc đăng ký lại nếu đã hết hạn. Nếu chúng tôi xác nhận khóa nhầm, bạn nhận lại đủ số ngày còn tại lúc bị khóa tính từ ngày mở khóa, kể cả khi đã qua hạn cũ, miễn phí và không cần đăng ký lại. Xem [Điều khoản dịch vụ](https://signapse.cloud/vi/terms-of-service).

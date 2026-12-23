@@ -159,7 +159,7 @@ Rule placeholder được bổ sung theo yêu cầu người dùng ngày **2026-
 - Lỗi validation nằm cạnh field, nối bằng `aria-invalid`/`aria-describedby`; submit lỗi đưa focus tới field lỗi đầu tiên. Lỗi gửi dùng `role="alert"`, thành công dùng `role="status"`.
 - Pending giữ control footprint, khóa fieldset và submit, có localized “Đang gửi…”/“Sending…” và `aria-busy`; chặn submit lặp.
 - Lỗi API/network giữ input để sửa hoặc thử lại, hiển thị recovery copy gần form. Chỉ sau response thành công mới xóa input và báo đã lưu; không thông báo thành công trước xác nhận producer.
-- Form hiện dùng `client:only="react"`. Copy/email/điện thoại và hướng dẫn no-JS vẫn nằm trong HTML Astro; email `access@signapse.cloud` và phone link phải dùng được khi form không khả dụng. Không suy từ rule SSR của demo rằng form hiện được SSR.
+- Form hiện dùng `client:only="react"`. Copy/email/điện thoại và hướng dẫn no-JS vẫn nằm trong HTML Astro; email `support@signapse.cloud` và phone link phải dùng được khi form không khả dụng. Không suy từ rule SSR của demo rằng form hiện được SSR.
 - `PUBLIC_CONTACT_API_ORIGIN` riêng với origin ứng dụng. Consumer tests mock API; kết quả đó không chứng nhận CORS, record producer hoặc backend thực.
 
 ## Demo, motion và progressive enhancement

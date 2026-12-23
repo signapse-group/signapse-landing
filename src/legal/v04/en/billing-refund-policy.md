@@ -8,7 +8,7 @@ You must be at least 18 to use Signapse, including Free. Vietnam is our first ma
 
 Free costs nothing and never converts automatically. We do not offer a paid-plan trial. To subscribe, select a monthly or annual term and confirm your recurring subscription.
 
-Before you confirm payment, the order details identify the seller and the party collecting payment and show the price per term, currency, taxes, fees and total due. Check when the first charge is due, when access begins and when the plan renews. To obtain an invoice, follow the invoice issuer’s instructions in the payment details. For help, email your transaction reference to [access@signapse.cloud](mailto:access@signapse.cloud).
+Before you confirm payment, the order details identify the seller and the party collecting payment and show the price per term, currency, taxes, fees and total due. Check when the first charge is due, when access begins and when the plan renews. To obtain an invoice, follow the invoice issuer’s instructions in the payment details. For help, email your transaction reference to [support@signapse.cloud](mailto:support@signapse.cloud).
 
 ## 2. When will you be charged again?
 
@@ -27,7 +27,7 @@ The old price applies to paid terms and renewals before the notice period ends. 
 
 ## 4. How to stop renewal
 
-Follow the instructions in your renewal reminder to turn off renewal. If you cannot access them, contact [access@signapse.cloud](mailto:access@signapse.cloud) promptly for help. You can turn it off **any time before the charge**, including at 09:59 for a charge scheduled at 10:00 that day.
+Follow the instructions in your renewal reminder to turn off renewal. If you cannot access them, contact [support@signapse.cloud](mailto:support@signapse.cloud) promptly for help. You can turn it off **any time before the charge**, including at 09:59 for a charge scheduled at 10:00 that day.
 
 You retain access through the paid term and pay nothing for the next one. Turning off renewal leaves your account open and neither requests a refund nor automatically refunds unused time. If a charge has already failed, see section 5.
 
@@ -43,7 +43,7 @@ Moving to Free ends paid access. We stop retries and automatic charges for futur
 
 ## 6. When can you get a refund?
 
-**Change of mind after your first purchase.** For either plan, send your request to [access@signapse.cloud](mailto:access@signapse.cloud) no later than 168 hours (7 consecutive days, including weekends and holidays) after your first successful payment. Time on Free does not count. If you paid at 15:30 on 1 March, you have through 15:30 on 8 March. Renewals, including successful retries, never restart this window.
+**Change of mind after your first purchase.** For either plan, send your request to [support@signapse.cloud](mailto:support@signapse.cloud) no later than 168 hours (7 consecutive days, including weekends and holidays) after your first successful payment. Time on Free does not count. If you paid at 15:30 on 1 March, you have through 15:30 on 8 March. Renewals, including successful retries, never restart this window.
 
 You keep access while we review your request. If eligible, you receive **100% of your first payment**. Paid access ends on approval, even if we approve after the request deadline or the money arrives later.
 
@@ -53,7 +53,7 @@ You keep access while we review your request. If eligible, you receive **100% of
 
 ## 7. How to request a refund and when to expect it
 
-Email [access@signapse.cloud](mailto:access@signapse.cloud) with your account email, reason, payment time, amount, currency and transaction reference if available. Never send passwords, authentication codes or full card details.
+Email [support@signapse.cloud](mailto:support@signapse.cloud) with your account email, reason, payment time, amount, currency and transaction reference if available. Never send passwords, authentication codes or full card details.
 
 Your initial sending time determines whether you met the 168-hour deadline. We process requests within **7 business days** of receiving enough information to verify the transaction. If your first email is complete, that period starts when we receive it. If you send at hour 167 and we receive complete details at hour 190, you are on time and processing time starts at hour 190.
 
@@ -61,6 +61,6 @@ We email the outcome. On approval, we confirm the amount and refund method appli
 
 ## 8. If your account is suspended
 
-We immediately stop renewal and all pending retries, even during the 3-day payment period. The end of that period does not lift the suspension. Email [access@signapse.cloud](mailto:access@signapse.cloud) to request reinstatement. Reinstatement never turns renewal back on automatically or triggers a charge.
+We immediately stop renewal and all pending retries, even during the 3-day payment period. The end of that period does not lift the suspension. Email [support@signapse.cloud](mailto:support@signapse.cloud) to request reinstatement. Reinstatement never turns renewal back on automatically or triggers a charge.
 
 If the suspension was justified, the original expiry stands. Use any remaining time after reinstatement or subscribe again if the term expired. If we confirm an error, we restore all days remaining at suspension starting on reinstatement, even after the original expiry, at no charge and without a new subscription. See our [Terms of Service](https://signapse.cloud/en/terms-of-service).
